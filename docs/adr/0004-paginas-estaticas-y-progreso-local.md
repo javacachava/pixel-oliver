@@ -53,6 +53,7 @@ El juego vive en una página con dos idiomas: español en `/` e inglés en `/en/
 - movimiento reducido: la página y el juego siguen funcionando;
 - el guardado: el progreso sobrevive a una recarga y se puede borrar;
 - una partida completa (carga, juego, insignia, final, guardado y recarga) sin ninguna solicitud fuera del origen de la página y solo con el método GET;
+- un contexto de audio que no puede reanudarse: si `AudioContext.resume()` rechaza (Firefox lo hace con `InvalidStateError` cuando la página se recarga con el contexto pendiente, como ocurre en una máquina sin dispositivo de audio), el sonido se activa igual y la consola queda sin errores;
 - axe sin infracciones a 1440 y 390 píxeles y en inglés, y todos los controles visibles de al menos 24 × 24 píxeles CSS.
 
 ## Referencias

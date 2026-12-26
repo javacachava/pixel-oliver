@@ -21,7 +21,7 @@ const SITE = 'https://oliverascencio.com';
 const ZONE_LINKS = { es: `${SITE}/contact/?service=`, en: `${SITE}/en/contact/?service=` };
 const SLUGS = ['web', 'software', 'ai-automation', 'support-security'];
 
-async function open(browser, path, { viewport = { width: 1440, height: 900 }, dpr = 1, touch = false, reduced = false, js = true, shift = false, origin = base } = {}) {
+async function open(browser, path, { viewport = { width: 1440, height: 900 }, dpr = 1, touch = false, reduced = false, js = true, shift = false, origin = base, init = null } = {}) {
   const context = await browser.newContext({
     viewport, deviceScaleFactor: dpr, hasTouch: touch, isMobile: touch, javaScriptEnabled: js,
     reducedMotion: reduced ? 'reduce' : 'no-preference',
@@ -43,6 +43,7 @@ async function open(browser, path, { viewport = { width: 1440, height: 900 }, dp
       });
     });
   }
+  if (init) await page.addInitScript(init);
   await page.goto(origin + path, { waitUntil: 'load' });
   return { context, page, problems, requests };
 }
@@ -296,6 +297,34 @@ async function keyboardFlow(browser, name) {
 await keyboardFlow(chrome, 'chromium');
 if (gecko) await keyboardFlow(gecko, 'firefox');
 if (safari) await keyboardFlow(safari, 'webkit');
+
+// AudioContext.resume() puede rechazar. Firefox lo hace con InvalidStateError ("Navigated away from page") si la página se recarga
+// mientras el contexto sigue pendiente, lo que pasa en una máquina sin dispositivo de audio (la integración continua). El sonido es
+// opcional: ese rechazo no debe llegar a la consola como un error sin capturar. El contexto de prueba nace suspendido y rechaza siempre.
+const rejectingAudio = () => {
+  const Real = window.AudioContext;
+  window.AudioContext = class extends Real {
+    get state() { return 'suspended'; }
+    resume() { return Promise.reject(new DOMException('Navigated away from page', 'InvalidStateError')); }
+  };
+};
+async function audioFlow(browser, name) {
+  const { context, page, problems } = await open(browser, '/', { init: rejectingAudio });
+  await ready(page);
+  const sound = page.locator('.pg-tool[data-act=sound]');
+  await sound.click();
+  assert.equal(await sound.getAttribute('aria-pressed'), 'true', `${name}: sound turns on even if the audio context cannot resume`);
+  await page.waitForTimeout(300);
+  await page.reload({ waitUntil: 'load' });
+  await ready(page);
+  await page.waitForTimeout(300);
+  clean(problems, `${name} (audio context that cannot resume)`);
+  await context.close();
+  console.log(`${name}: a rejected AudioContext.resume() is not an uncaught error`);
+}
+await audioFlow(chrome, 'chromium');
+if (gecko) await audioFlow(gecko, 'firefox');
+if (safari) await audioFlow(safari, 'webkit');
 
 // ---------------------------------------------------------------------------------------------------- touch
 {

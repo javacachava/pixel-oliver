@@ -13,7 +13,9 @@ export function createAudio() {
       if (!Ctor) return null;
       try { context = new Ctor(); } catch { return null; }
     }
-    if (context.state === 'suspended') void context.resume();
+    // resume() rechaza cuando la página se descarga con el contexto pendiente (Firefox: InvalidStateError, "Navigated away from page"),
+    // por ejemplo al recargar sin dispositivo de audio. El sonido es opcional, así que el rechazo se descarta.
+    if (context.state === 'suspended') context.resume().catch(() => undefined);
     return context;
   };
 
