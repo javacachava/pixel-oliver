@@ -1,6 +1,6 @@
 # Política de seguridad
 
-Pixel Oliver es un prototipo de portafolio. No procesa datos reales, no se ofrece como servicio y no
+Pixel Oliver es una pieza de portafolio: un juego completo, sin servidor. No procesa datos reales, no se ofrece como servicio y no
 tiene una versión desplegada con datos de terceros. Aun así, se atienden con prioridad los informes
 sobre vulnerabilidades en el código, en las dependencias o en la configuración del repositorio.
 
@@ -26,4 +26,4 @@ Solo la rama `main`.
 - No se versionan secretos: `.env` está ignorado y `.env.example` solo contiene nombres de variables o valores ficticios.
 - Las dependencias se actualizan con Dependabot y `npm audit` se ejecuta en cada cambio.
 - Las acciones de GitHub están fijadas por *commit* y el flujo de CI solo recibe permisos de lectura.
-- El diseño de producción (autenticación, autorización, aislamiento de datos) está descrito en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); el prototipo no lo implementa todavía.
+- El proyecto no tiene servidor, cuentas ni datos de personas. El único diseño de servidor que documenta, un ranking verificable, es un concepto que no se construirá sin una decisión expresa ([ADR 0006](docs/adr/0006-sin-servidor-y-ranking-verificable.md)).

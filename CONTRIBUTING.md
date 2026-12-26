@@ -1,6 +1,6 @@
 # Guía de contribución
 
-Gracias por el interés en Pixel Oliver. Este repositorio es un prototipo de portafolio; las contribuciones
+Gracias por el interés en Pixel Oliver. Este repositorio es una pieza de portafolio: un juego completo, sin servidor; las contribuciones
 son bienvenidas si respetan los criterios siguientes.
 
 ## Preparar el entorno

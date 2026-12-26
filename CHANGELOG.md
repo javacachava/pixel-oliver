@@ -10,7 +10,7 @@ Todos los cambios relevantes de este proyecto se documentan aquí. El formato si
 
 ### Añadido
 
-- Publicación del prototipo como repositorio independiente: código, pruebas, evidencias y documentación.
+- Publicación del juego como repositorio independiente: código, pruebas, evidencias y documentación.
 - Documentación de arquitectura con diagramas, decisiones (ADR) y ruta hacia producción.
 - Flujo de integración continua con permisos mínimos y acciones fijadas por *commit*.
 - Política de seguridad, guía de contribución, plantillas de issues y pull requests.
