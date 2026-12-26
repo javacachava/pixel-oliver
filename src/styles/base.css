@@ -1,0 +1,38 @@
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist Variable', sans-serif;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+}
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 {
+  font-family: 'Archivo Variable', sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.065em;
+  word-spacing: 0.08em;
+  line-height: 0.95;
+}
+h1 { font-size: clamp(3.25rem, 10vw, 10rem); }
+h2 { font-size: clamp(2.5rem, 7vw, 7rem); }
+h3 { font-size: clamp(3rem, 5vw, 5rem); }
+em { font-style: normal; color: var(--ribbon); }
+h2 em { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
+.eyebrow {
+  font-family: 'Geist Mono Variable', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

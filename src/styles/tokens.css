@@ -1,0 +1,47 @@
+/*
+ * Colores de la página, en claro y oscuro. Son los mismos tokens semánticos que usa oliverascencio.com (palette y contrastes
+ * en docs/ARCHITECTURE.md), reducidos a los que esta página necesita. El claro es el valor por defecto y la alternativa;
+ * el oscuro sigue el ajuste del sistema mediante light-dark().
+ *
+ *   --bg      fondo de la página          --ink     texto principal y líneas fuertes
+ *   --band    banda alterna (cabecera)    --text-2  texto de cuerpo sobre bandas y tarjetas
+ *   --card    tarjetas y diálogos         --muted   texto secundario
+ *   --line    líneas finas                --line-strong  bordes de controles
+ *   --red     texto y líneas finas en rojo de marca (en oscuro se aclara para conservar el contraste)
+ *   --red-fill  relleno rojo bajo texto blanco     --ribbon  grafismo y titulares grandes
+ *   --btn / --on-btn  botón primario y su texto
+ */
+:root {
+  --bg: #fff;
+  --band: #eaeaea;
+  --card: #fff;
+  --ink: #171717;
+  --text-2: #333;
+  --muted: #626262;
+  --line: #aaa;
+  --line-strong: #777;
+  --red: #ae1428;
+  --red-fill: #ae1428;
+  --ribbon: #ae1428;
+  --btn: #171717;
+  --on-btn: #fff;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fff, #161616);
+    --band: light-dark(#eaeaea, #202020);
+    --card: light-dark(#fff, #292929);
+    --ink: light-dark(#171717, #ededed);
+    --text-2: light-dark(#333, #d2d2d2);
+    --muted: light-dark(#626262, #a6a6a6);
+    --line: light-dark(#aaa, #4d4d4d);
+    --line-strong: light-dark(#777, #8b8b8b);
+    --red: light-dark(#ae1428, #e5707f);
+    --red-fill: light-dark(#ae1428, #c1172e);
+    --ribbon: light-dark(#ae1428, #d83a50);
+    --btn: light-dark(#171717, #ededed);
+    --on-btn: light-dark(#fff, #161616);
+  }
+}

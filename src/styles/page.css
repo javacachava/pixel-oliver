@@ -1,0 +1,47 @@
+/*
+ * Marco de la página independiente: cabecera y pie sencillos. pixel-game.css es la hoja del sitio sin cambios; lo único
+ * que aquí se ajusta es el margen superior de la banda del juego, que en el sitio deja sitio a la cabecera fija.
+ */
+.pg-top { padding-top: clamp(24px, 3vw, 40px); }
+
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px clamp(20px, 5.5vw, 96px) 0;
+  background: var(--band);
+}
+.site-brand {
+  font-family: 'Archivo Variable', sans-serif;
+  font-weight: 650;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.site-brand:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-lang { display: flex; gap: 6px; }
+.site-lang a {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font: 600 0.78rem 'Geist Mono Variable', monospace;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.site-lang a[aria-current='page'] { background: var(--btn); color: var(--on-btn); border-color: var(--btn); }
+.site-lang a:not([aria-current='page']):hover { background: var(--card); }
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 28px clamp(20px, 5.5vw, 96px) 40px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+.site-foot p { margin: 0 0 6px; max-width: 70ch; }
+.site-foot a { text-underline-offset: 3px; }
