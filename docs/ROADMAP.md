@@ -75,7 +75,7 @@ Las fases 1 a 3 son trabajo de calidad que no añade infraestructura: todo segui
 | Pregunta | Qué depende de ella |
 |---|---|
 | ¿Debe el sitio consumir este repositorio como dependencia en lugar de mantener una copia? | Elimina el riesgo de divergencia, pero acopla las dos publicaciones. Hoy se eligió la copia derivada ([ADR 0001](adr/0001-copia-derivada-del-sitio.md)). |
-| ¿Qué licencia tendrá el código? | Hoy no tiene licencia de reutilización y se publica para su revisión. La decisión es del propietario. |
+| ¿Qué licencia tendrá el código? | Resuelto el 27 de diciembre de 2026: licencia MIT para el código y el arte propios (archivo `LICENSE`). |
 | ¿Se añadirán más niveles? | Obligaría a revisar la estructura de zonas, que hoy son cuatro servicios y un nivel. |
 
 ## Fuera de alcance

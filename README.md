@@ -128,6 +128,6 @@ docs/                       Diseño, arquitectura, hoja de ruta, ADR, licencias 
 
 ## Licencia y créditos
 
-El código y el arte propios no tienen licencia de reutilización por ahora; se publican para su revisión. Las tipografías Archivo, Geist y Geist Mono se distribuyen con licencia SIL OFL 1.1 y los iconos proceden de Lucide (ISC, con cuatro derivados de Feather bajo MIT); el detalle completo está en [docs/LICENCIAS.md](docs/LICENCIAS.md).
+El código y el arte propios se publican bajo licencia MIT (véase [LICENSE](LICENSE)). Las tipografías Archivo, Geist y Geist Mono se distribuyen con licencia SIL OFL 1.1 y los iconos proceden de Lucide (ISC, con cuatro derivados de Feather bajo MIT); el detalle completo está en [docs/LICENCIAS.md](docs/LICENCIAS.md).
 
 Autoría: Oliver Ascencio · [oliverascencio.com](https://oliverascencio.com)

@@ -4,7 +4,7 @@ Este documento enumera lo que el juego incluye de terceros, con su licencia y si
 
 ## Código y arte propios
 
-El código del juego, el arte del atlas y los textos son obra de Oliver Ascencio. **No tienen licencia de reutilización por ahora**: se publican para su revisión y, mientras no se decida otra cosa, `package.json` declara `"license": "UNLICENSED"`. La elección de una licencia es una decisión del propietario.
+El código del juego, el arte del atlas y los textos son obra de Oliver Ascencio. Se publican bajo licencia MIT (archivo `LICENSE` en la raíz; `package.json` declara `"license": "MIT"`). Los componentes de terceros que se enumeran a continuación conservan sus propias licencias.
 
 El personaje es una versión estilizada del propio autor. Los 91 sprites se generan con código (`tools/atlas/`) y no proceden de ningún paquete de arte ni de ningún otro juego ([ADR 0003](adr/0003-arte-generado-por-codigo.md)). Los efectos de sonido se sintetizan en el navegador y no hay archivos de audio.
 
